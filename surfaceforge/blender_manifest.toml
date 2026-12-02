@@ -1,0 +1,29 @@
+schema_version = "1.0.0"
+
+id = "surfaceforge"
+version = "1.0.0"
+name = "SurfaceForge"
+tagline = "Non-destructive 3D-print surface textures for FDM and Resin"
+maintainer = "SurfaceForge Contributors"
+type = "add-on"
+
+website = "https://github.com/ymtec90/SurfaceForge"
+tags = ["3D View", "Mesh", "Modeling", "Geometry Nodes", "Import-Export"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Import heightmaps/packs and export STL, OBJ, and 3MF meshes"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "*.pyc",
+  "*.blend1",
+  ".DS_Store",
+  "Icon*",
+]

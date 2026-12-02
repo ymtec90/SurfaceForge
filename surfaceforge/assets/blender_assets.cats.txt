@@ -1,0 +1,9 @@
+# This is an Asset Catalog Definition file for SurfaceForge.
+VERSION 1
+
+9f6b4b31-1f8e-4c6a-92a1-100000000001:SurfaceForge/Fabrics:Fabrics
+9f6b4b31-1f8e-4c6a-92a1-100000000002:SurfaceForge/Wood & Organic:Wood & Organic
+9f6b4b31-1f8e-4c6a-92a1-100000000003:SurfaceForge/Industrial & Grip:Industrial & Grip
+9f6b4b31-1f8e-4c6a-92a1-100000000004:SurfaceForge/Stone & Concrete:Stone & Concrete
+9f6b4b31-1f8e-4c6a-92a1-100000000005:SurfaceForge/Geometric:Geometric
+9f6b4b31-1f8e-4c6a-92a1-100000000006:SurfaceForge/Fuzzy & Noise:Fuzzy & Noise

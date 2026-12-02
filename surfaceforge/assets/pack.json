@@ -1,0 +1,1170 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "surfaceforge-core",
+  "name": "SurfaceForge Core Procedural Library",
+  "description": "42 CC0-1.0 procedural surface displacement presets for FDM and Resin 3D printing.",
+  "version": "1.0.0",
+  "author": "SurfaceForge Contributors",
+  "website": "https://github.com/ymtec90/SurfaceForge",
+  "license": "CC0-1.0",
+  "blender_version_min": "4.2.0",
+  "textures": [
+    {
+      "id": "plain_linen_weave",
+      "name": "Plain Linen Weave",
+      "description": "Crisp over-under woven linen threads ideal for miniature cloaks and fabric grips.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "weave",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.14,
+      "default_scale_mm": 2.4,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/plain_linen_weave.png",
+      "tags": [
+        "linen",
+        "cloth",
+        "weave",
+        "textile"
+      ],
+      "parameters": {
+        "density": 2.0,
+        "thread_width": 0.55,
+        "micro_slub": 0.15
+      }
+    },
+    {
+      "id": "denim_twill",
+      "name": "Denim Twill",
+      "description": "Diagonal 2/1 twill weave characteristic of heavy denim and canvas trousers.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "twill",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.15,
+      "default_scale_mm": 2.5,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/denim_twill.png",
+      "tags": [
+        "denim",
+        "twill",
+        "diagonal",
+        "cloth"
+      ],
+      "parameters": {
+        "density": 3.0,
+        "angle_deg": 45.0,
+        "roughness": 0.25
+      }
+    },
+    {
+      "id": "canvas_coarse",
+      "name": "Canvas Coarse",
+      "description": "Heavy-duty basketweave duck canvas with pronounced thread intersections.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "weave",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.22,
+      "default_scale_mm": 3.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/canvas_coarse.png",
+      "tags": [
+        "canvas",
+        "heavy",
+        "backpack",
+        "tent"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "thread_width": 0.65,
+        "micro_slub": 0.3
+      }
+    },
+    {
+      "id": "knit_sweater",
+      "name": "Knit Sweater",
+      "description": "Interlocking V-shaped knitted wool loops for cozy props and figurines.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "knit",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.25,
+      "default_scale_mm": 4.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/knit_sweater.png",
+      "tags": [
+        "knit",
+        "wool",
+        "sweater",
+        "stitch"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "loop_depth": 0.7,
+        "fuzz": 0.18
+      }
+    },
+    {
+      "id": "carbon_fiber_weave",
+      "name": "Carbon Fiber Weave",
+      "description": "Technical 2x2 twill carbon fiber weave for RC parts, drones, and enclosures.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "twill",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.18,
+      "default_scale_mm": 4.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/carbon_fiber_weave.png",
+      "tags": [
+        "carbon",
+        "twill",
+        "tech",
+        "enclosure"
+      ],
+      "parameters": {
+        "density": 2.0,
+        "angle_deg": 45.0,
+        "roughness": 0.05
+      }
+    },
+    {
+      "id": "burlap_jute",
+      "name": "Burlap / Jute",
+      "description": "Loose rustic burlap weave with irregular spacing and frayed fibers.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "weave",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.28,
+      "default_scale_mm": 4.8,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/burlap_jute.png",
+      "tags": [
+        "burlap",
+        "jute",
+        "sack",
+        "rustic"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "thread_width": 0.42,
+        "micro_slub": 0.45
+      }
+    },
+    {
+      "id": "microfiber_felt",
+      "name": "Microfiber Felt",
+      "description": "Soft directional matte felt texture for plush surfaces and grip liners.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "fuzzy_directional",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.14,
+      "default_scale_mm": 2.5,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/microfiber_felt.png",
+      "tags": [
+        "felt",
+        "matte",
+        "soft",
+        "velvet"
+      ],
+      "parameters": {
+        "density": 4.0,
+        "stretch": 2.5,
+        "roughness": 0.7
+      }
+    },
+    {
+      "id": "quilted_diamond",
+      "name": "Quilted Diamond",
+      "description": "Padded diamond-stitched upholstery pattern for armor padding and pouches.",
+      "category": "fabrics",
+      "type": "procedural",
+      "procedural_generator": "quilted_diamond",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.4,
+      "default_scale_mm": 8.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/quilted_diamond.png",
+      "tags": [
+        "quilt",
+        "padded",
+        "diamond",
+        "leather"
+      ],
+      "parameters": {
+        "density": 1.0,
+        "pillow": 0.65,
+        "seam_width": 0.15
+      }
+    },
+    {
+      "id": "wood_grain_fine",
+      "name": "Wood Grain Fine",
+      "description": "Continuous 3D timber grain with annual rings and fine wood fibers.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "wood_grain",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.25,
+      "default_scale_mm": 12.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/wood_grain_fine.png",
+      "tags": [
+        "wood",
+        "timber",
+        "grain",
+        "organic"
+      ],
+      "parameters": {
+        "ring_density": 2.5,
+        "distortion": 1.8,
+        "stretch": 4.0
+      }
+    },
+    {
+      "id": "rough_bark",
+      "name": "Rough Bark",
+      "description": "Deeply fissured vertical tree bark for bases, terrain, and natural props.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "bark",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.55,
+      "default_scale_mm": 10.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/rough_bark.png",
+      "tags": [
+        "bark",
+        "tree",
+        "terrain",
+        "organic"
+      ],
+      "parameters": {
+        "fissure_density": 2.0,
+        "stretch": 4.5,
+        "roughness": 0.75
+      }
+    },
+    {
+      "id": "driftwood",
+      "name": "Driftwood",
+      "description": "Weathered sun-bleached wood ridges eroded along directional grain lines.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "driftwood",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.38,
+      "default_scale_mm": 14.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/driftwood.png",
+      "tags": [
+        "driftwood",
+        "weathered",
+        "plank",
+        "wood"
+      ],
+      "parameters": {
+        "density": 2.0,
+        "erosion": 2.4,
+        "stretch": 5.0
+      }
+    },
+    {
+      "id": "pebbled_leather",
+      "name": "Pebbled Leather",
+      "description": "Classic full-grain pebbled leather cells for grips, holsters, and miniatures.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "pebbled_leather",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.18,
+      "default_scale_mm": 2.8,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/pebbled_leather.png",
+      "tags": [
+        "leather",
+        "pebble",
+        "grip",
+        "organic"
+      ],
+      "parameters": {
+        "density": 2.2,
+        "randomness": 0.85,
+        "crease_sharpness": 0.65
+      }
+    },
+    {
+      "id": "reptile_dragon_scales",
+      "name": "Reptile / Dragon Scales",
+      "description": "Overlapping directional scales suited for creatures, armor, and fantasy vases.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "scales",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 6.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/reptile_dragon_scales.png",
+      "tags": [
+        "scales",
+        "dragon",
+        "reptile",
+        "fantasy"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "randomness": 0.35,
+        "ridge": 0.7
+      }
+    },
+    {
+      "id": "coral_reaction_diffusion",
+      "name": "Coral / Reaction-Diffusion",
+      "description": "Labyrinthine brain-coral folds for artistic planters, lamps, and organic art.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "coral",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.45,
+      "default_scale_mm": 8.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/coral_reaction_diffusion.png",
+      "tags": [
+        "coral",
+        "turing",
+        "organic",
+        "vase"
+      ],
+      "parameters": {
+        "density": 1.8,
+        "warp": 2.5,
+        "ridge_width": 0.65
+      }
+    },
+    {
+      "id": "organic_cell_voronoi",
+      "name": "Organic Cell / Voronoi Skin",
+      "description": "Smooth cellular organic domes reminiscent of chitin, sponge, or alien skin.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "voronoi_organic",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.3,
+      "default_scale_mm": 5.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/organic_cell_voronoi.png",
+      "tags": [
+        "cell",
+        "voronoi",
+        "skin",
+        "alien"
+      ],
+      "parameters": {
+        "density": 1.6,
+        "randomness": 0.9,
+        "smoothness": 0.45
+      }
+    },
+    {
+      "id": "hammered_bone",
+      "name": "Hammered Bone",
+      "description": "Irregular dimpled facets simulating carved bone, antler, or hammered metal.",
+      "category": "wood_organic",
+      "type": "procedural",
+      "procedural_generator": "hammered",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.25,
+      "default_scale_mm": 6.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/hammered_bone.png",
+      "tags": [
+        "bone",
+        "hammered",
+        "carved",
+        "facet"
+      ],
+      "parameters": {
+        "density": 1.8,
+        "randomness": 0.75,
+        "micro_grain": 0.25
+      }
+    },
+    {
+      "id": "diamond_knurling",
+      "name": "Diamond Knurling",
+      "description": "Precision 45-degree diamond knurling for tool handles, knobs, and ergonomic grips.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "knurling_diamond",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.4,
+      "default_scale_mm": 3.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/diamond_knurling.png",
+      "tags": [
+        "knurling",
+        "diamond",
+        "grip",
+        "handle"
+      ],
+      "parameters": {
+        "density": 1.0,
+        "angle_deg": 45.0,
+        "groove_width": 0.4
+      }
+    },
+    {
+      "id": "straight_knurling",
+      "name": "Straight Knurling",
+      "description": "Linear axial ridges for thumbwheels, dials, and cylindrical mechanical grips.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "knurling_straight",
+      "default_projection": "cylindrical",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 2.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/straight_knurling.png",
+      "tags": [
+        "knurling",
+        "straight",
+        "knob",
+        "dial"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "angle_deg": 0.0,
+        "groove_width": 0.45
+      }
+    },
+    {
+      "id": "hexagon_grip",
+      "name": "Hexagon Grip",
+      "description": "Tactile hexagonal cells engineered for high-traction handles and cases.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "hex_cells",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 4.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/hexagon_grip.png",
+      "tags": [
+        "hex",
+        "grip",
+        "tactical",
+        "case"
+      ],
+      "parameters": {
+        "density": 1.4,
+        "gap_width": 0.25,
+        "bevel": 0.5
+      }
+    },
+    {
+      "id": "micro_dimples",
+      "name": "Micro-Dimples",
+      "description": "Uniform golf-ball style spherical dimples for sleek ergonomic grip.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "dimples",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.28,
+      "default_scale_mm": 3.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/micro_dimples.png",
+      "tags": [
+        "dimples",
+        "golf",
+        "dots",
+        "grip"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "radius": 0.42,
+        "randomness": 0.05
+      }
+    },
+    {
+      "id": "brushed_metal",
+      "name": "Brushed Metal",
+      "description": "Fine anisotropic brushed streaks for aluminum-like enclosures and faceplates.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "brushed",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.08,
+      "default_scale_mm": 5.0,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/brushed_metal.png",
+      "tags": [
+        "metal",
+        "brushed",
+        "anisotropic",
+        "plate"
+      ],
+      "parameters": {
+        "density": 3.5,
+        "stretch": 14.0,
+        "roughness": 0.45
+      }
+    },
+    {
+      "id": "cast_iron_sandcast",
+      "name": "Cast Iron / Sandcast",
+      "description": "Authentic sand-cast metallic grain for industrial brackets and machinery.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "sandcast",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.22,
+      "default_scale_mm": 3.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/cast_iron_sandcast.png",
+      "tags": [
+        "cast",
+        "iron",
+        "metal",
+        "industrial"
+      ],
+      "parameters": {
+        "density": 2.5,
+        "roughness": 0.72,
+        "pitting": 0.35
+      }
+    },
+    {
+      "id": "tread_plate_checker",
+      "name": "Tread Plate / Checker",
+      "description": "Alternating industrial diamond tread lugs for diorama floors and rugged cases.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "tread_plate",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.45,
+      "default_scale_mm": 6.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/tread_plate_checker.png",
+      "tags": [
+        "tread",
+        "diamond plate",
+        "floor",
+        "rugged"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "lug_length": 0.65,
+        "bevel": 0.35
+      }
+    },
+    {
+      "id": "ribbed_grip",
+      "name": "Ribbed Grip",
+      "description": "Bold parallel friction ribs for tool handles, bottle sleeves, and latches.",
+      "category": "industrial_grip",
+      "type": "procedural",
+      "procedural_generator": "ribbed",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.45,
+      "default_scale_mm": 4.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/ribbed_grip.png",
+      "tags": [
+        "ribbed",
+        "grip",
+        "grooves",
+        "handle"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "angle_deg": 0.0,
+        "rib_ratio": 0.5
+      }
+    },
+    {
+      "id": "raw_concrete",
+      "name": "Raw Concrete",
+      "description": "Poured architectural concrete with fine aggregate roughness and air pockets.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "concrete",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.28,
+      "default_scale_mm": 8.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/raw_concrete.png",
+      "tags": [
+        "concrete",
+        "cement",
+        "architectural",
+        "urban"
+      ],
+      "parameters": {
+        "density": 2.0,
+        "roughness": 0.68,
+        "pockmarks": 0.35
+      }
+    },
+    {
+      "id": "chipped_plaster_stucco",
+      "name": "Chipped Plaster / Stucco",
+      "description": "Troweled stucco plaster with organic chipped patches for terrain walls.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "plaster",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 10.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/chipped_plaster_stucco.png",
+      "tags": [
+        "plaster",
+        "stucco",
+        "wall",
+        "terrain"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "roughness": 0.6,
+        "chipping": 0.55
+      }
+    },
+    {
+      "id": "sandstone",
+      "name": "Sandstone",
+      "description": "Stratified sedimentary sandstone with fine granular bedding planes.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "sandstone",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.3,
+      "default_scale_mm": 9.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/sandstone.png",
+      "tags": [
+        "sandstone",
+        "rock",
+        "strata",
+        "desert"
+      ],
+      "parameters": {
+        "strata_density": 2.0,
+        "grit": 0.5,
+        "warp": 1.4
+      }
+    },
+    {
+      "id": "slate_layered_rock",
+      "name": "Slate / Layered Rock",
+      "description": "Stepped cleaving slate shelves ideal for diorama cliff faces and stone bases.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "slate",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.5,
+      "default_scale_mm": 12.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/slate_layered_rock.png",
+      "tags": [
+        "slate",
+        "cliff",
+        "rock",
+        "base"
+      ],
+      "parameters": {
+        "density": 1.6,
+        "steps": 5.0,
+        "warp": 1.2
+      }
+    },
+    {
+      "id": "cobblestone_cracked",
+      "name": "Cobblestone / Cracked",
+      "description": "Rounded Voronoi stone blocks separated by deep mortar or dry-earth cracks.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "cobblestone",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.55,
+      "default_scale_mm": 10.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/cobblestone_cracked.png",
+      "tags": [
+        "cobblestone",
+        "paving",
+        "cracked",
+        "base"
+      ],
+      "parameters": {
+        "density": 1.3,
+        "randomness": 0.78,
+        "mortar_width": 0.22
+      }
+    },
+    {
+      "id": "pumice_porous",
+      "name": "Pumice / Porous",
+      "description": "Volcanic vesicular sponge texture filled with varied natural pores.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "pumice",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 5.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/pumice_porous.png",
+      "tags": [
+        "pumice",
+        "porous",
+        "volcanic",
+        "sponge"
+      ],
+      "parameters": {
+        "density": 2.2,
+        "pore_ratio": 0.55,
+        "roughness": 0.65
+      }
+    },
+    {
+      "id": "travertine",
+      "name": "Travertine",
+      "description": "Linearly banded limestone with characteristic elongated mineral cavities.",
+      "category": "stone_concrete",
+      "type": "procedural",
+      "procedural_generator": "travertine",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.25,
+      "default_scale_mm": 10.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/travertine.png",
+      "tags": [
+        "travertine",
+        "limestone",
+        "architectural",
+        "stone"
+      ],
+      "parameters": {
+        "density": 1.8,
+        "stretch": 5.5,
+        "cavity_depth": 0.45
+      }
+    },
+    {
+      "id": "voronoi_crackle",
+      "name": "Voronoi Crackle",
+      "description": "Crisp polygonal Voronoi ridge network for geometric planters and sci-fi armor.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "voronoi_crackle",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.38,
+      "default_scale_mm": 7.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/voronoi_crackle.png",
+      "tags": [
+        "voronoi",
+        "crackle",
+        "geometric",
+        "planter"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "randomness": 0.85,
+        "edge_width": 0.25
+      }
+    },
+    {
+      "id": "hexagonal_honeycomb",
+      "name": "Hexagonal Honeycomb",
+      "description": "Clean regular honeycomb cells for sci-fi panels, trays, and mechanical covers.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "hex_cells",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.38,
+      "default_scale_mm": 6.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/hexagonal_honeycomb.png",
+      "tags": [
+        "honeycomb",
+        "hex",
+        "scifi",
+        "geometric"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "gap_width": 0.2,
+        "bevel": 0.35
+      }
+    },
+    {
+      "id": "concentric_ripples",
+      "name": "Concentric Ripples",
+      "description": "Smooth radial concentric wave rings centered around layer origin or Gizmo.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "concentric_ripples",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 8.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/concentric_ripples.png",
+      "tags": [
+        "ripples",
+        "rings",
+        "radial",
+        "decorative"
+      ],
+      "parameters": {
+        "density": 1.5,
+        "distortion": 0.15,
+        "sharpness": 0.5
+      }
+    },
+    {
+      "id": "wave_fluting",
+      "name": "Wave Fluting",
+      "description": "Architectural fluted sine waves ideal for lampshades, vases, and columns.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "wave_fluting",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.5,
+      "default_scale_mm": 6.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/wave_fluting.png",
+      "tags": [
+        "fluting",
+        "wave",
+        "vase",
+        "architectural"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "angle_deg": 0.0,
+        "distortion": 0.25
+      }
+    },
+    {
+      "id": "square_grid_emboss",
+      "name": "Square Grid Emboss",
+      "description": "Crisp technical square tile emboss with beveled mortar grooves.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "square_grid",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.32,
+      "default_scale_mm": 5.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/square_grid_emboss.png",
+      "tags": [
+        "grid",
+        "square",
+        "tiles",
+        "scifi"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "gap_width": 0.14,
+        "bevel": 0.25
+      }
+    },
+    {
+      "id": "triangular_tessellation",
+      "name": "Triangular Tessellation",
+      "description": "Low-poly faceted triangular tessellation for modern geometric designs.",
+      "category": "geometric",
+      "type": "procedural",
+      "procedural_generator": "triangular_grid",
+      "default_projection": "triplanar",
+      "default_depth_mm": 0.38,
+      "default_scale_mm": 6.5,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/triangular_tessellation.png",
+      "tags": [
+        "triangle",
+        "tessellation",
+        "lowpoly",
+        "geometric"
+      ],
+      "parameters": {
+        "density": 1.2,
+        "bevel": 0.25,
+        "variation": 0.35
+      }
+    },
+    {
+      "id": "classic_fuzzy_skin",
+      "name": "Classic Fuzzy Skin (Controlled)",
+      "description": "Controlled 3D print fuzzy skin noise that respects Base Z, Overhang, and Edge guards.",
+      "category": "fuzzy_noise",
+      "type": "procedural",
+      "procedural_generator": "fuzzy_classic",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.25,
+      "default_scale_mm": 1.2,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE"
+      ],
+      "thumbnail": "thumbnails/classic_fuzzy_skin.png",
+      "tags": [
+        "fuzzy",
+        "skin",
+        "slicer",
+        "matte"
+      ],
+      "parameters": {
+        "density": 2.0,
+        "roughness": 0.65,
+        "detail": 3.0
+      }
+    },
+    {
+      "id": "directional_fuzzy",
+      "name": "Directional Fuzzy",
+      "description": "Anisotropic fuzzy texture for brushed prints and tactile directional grip.",
+      "category": "fuzzy_noise",
+      "type": "procedural",
+      "procedural_generator": "fuzzy_directional",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.22,
+      "default_scale_mm": 1.8,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/directional_fuzzy.png",
+      "tags": [
+        "fuzzy",
+        "directional",
+        "grip",
+        "matte"
+      ],
+      "parameters": {
+        "density": 2.5,
+        "stretch": 4.0,
+        "roughness": 0.6
+      }
+    },
+    {
+      "id": "micro_stipple_resin",
+      "name": "Micro-Stipple (Resin)",
+      "description": "Ultra-fine anti-glare stippling tailored for 4K-12K SLA/MSLA resin prints.",
+      "category": "fuzzy_noise",
+      "type": "procedural",
+      "procedural_generator": "micro_stipple",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.08,
+      "default_scale_mm": 0.8,
+      "recommended_profiles": [
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/micro_stipple_resin.png",
+      "tags": [
+        "stipple",
+        "resin",
+        "sla",
+        "anti-glare"
+      ],
+      "parameters": {
+        "density": 3.0,
+        "randomness": 0.9,
+        "sharpness": 0.6
+      }
+    },
+    {
+      "id": "paper_matte_grain",
+      "name": "Paper / Matte Grain",
+      "description": "Subtle fine-art cold-press paper tooth that hides FDM layer lines.",
+      "category": "fuzzy_noise",
+      "type": "procedural",
+      "procedural_generator": "paper_grain",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.14,
+      "default_scale_mm": 1.6,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/paper_matte_grain.png",
+      "tags": [
+        "paper",
+        "matte",
+        "layer-hiding",
+        "grain"
+      ],
+      "parameters": {
+        "density": 2.5,
+        "roughness": 0.55,
+        "distortion": 0.4
+      }
+    },
+    {
+      "id": "perlin_eroded_noise",
+      "name": "Perlin Eroded Noise",
+      "description": "Multi-scale warped Perlin relief for organic terrain, rust, and worn surfaces.",
+      "category": "fuzzy_noise",
+      "type": "procedural",
+      "procedural_generator": "perlin_eroded",
+      "default_projection": "procedural_3d",
+      "default_depth_mm": 0.35,
+      "default_scale_mm": 6.0,
+      "recommended_profiles": [
+        "FDM_STANDARD",
+        "FDM_FINE",
+        "RESIN_SLA"
+      ],
+      "thumbnail": "thumbnails/perlin_eroded_noise.png",
+      "tags": [
+        "perlin",
+        "eroded",
+        "terrain",
+        "organic"
+      ],
+      "parameters": {
+        "density": 1.8,
+        "distortion": 1.6,
+        "roughness": 0.65
+      }
+    }
+  ]
+}

@@ -48,8 +48,7 @@ def parse_semver(raw_tag: str) -> tuple[str, bool]:
     version = match.group("version")
     prerelease = match.group("prerelease")
     is_prerelease = bool(
-        prerelease
-        and any(marker in prerelease.lower() for marker in ("alpha", "beta", "rc"))
+        prerelease and any(marker in prerelease.lower() for marker in ("alpha", "beta", "rc"))
     )
     return version, is_prerelease
 
@@ -136,15 +135,11 @@ def extract_changelog_section(changelog_path: Path, version: str) -> str:
             break
 
     if start_idx is None:
-        raise ValueError(
-            f"Version section '## [{version}]' not found in {changelog_path}."
-        )
+        raise ValueError(f"Version section '## [{version}]' not found in {changelog_path}.")
 
     body = "\n".join(lines[start_idx:end_idx]).strip()
     if not body:
-        raise ValueError(
-            f"Version section '## [{version}]' in {changelog_path} is empty."
-        )
+        raise ValueError(f"Version section '## [{version}]' in {changelog_path} is empty.")
     return body + "\n"
 
 
@@ -193,9 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.validate_manifest_only:
             manifest_data = load_and_validate_manifest(args.manifest)
-            print(
-                f"Manifest OK: id={manifest_data['id']} version={manifest_data['version']}"
-            )
+            print(f"Manifest OK: id={manifest_data['id']} version={manifest_data['version']}")
             return 0
 
         if not args.tag:
