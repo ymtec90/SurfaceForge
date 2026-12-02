@@ -1,0 +1,127 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "SemVer tag to build/publish (e.g. v1.0.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate and build without publishing a GitHub Release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_MAJOR_MINOR: "4.2"
+  BLENDER_VERSION: "4.2.0"
+
+jobs:
+  build-and-publish-release:
+    name: Build & Publish Blender Extension Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve release metadata
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RELEASE_TAG="${{ inputs.tag }}"
+          else
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          fi
+          CLEAN_VERSION="${RELEASE_TAG#v}"
+          IS_PRERELEASE="false"
+          case "$CLEAN_VERSION" in
+            *-alpha*|*-beta*|*-rc*) IS_PRERELEASE="true" ;;
+          esac
+          echo "tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${CLEAN_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=${IS_PRERELEASE}" >> "$GITHUB_OUTPUT"
+          echo "Resolved tag=${RELEASE_TAG}, version=${CLEAN_VERSION}, prerelease=${IS_PRERELEASE}"
+
+      - name: Enforce manifest parity & extract CHANGELOG notes
+        run: |
+          python3 scripts/extract_changelog.py \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --manifest surfaceforge/blender_manifest.toml \
+            --require-manifest \
+            --changelog CHANGELOG.md \
+            --output RELEASE_NOTES.md
+          cat RELEASE_NOTES.md
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        id: cache_blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-bin
+          key: blender-${{ runner.os }}-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }} headless
+        if: steps.cache_blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender-bin
+          ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          URL="https://download.blender.org/release/Blender${BLENDER_MAJOR_MINOR}/${ARCHIVE}"
+          curl -fsSL "$URL" -o "/tmp/${ARCHIVE}"
+          tar -xf "/tmp/${ARCHIVE}" -C ~/blender-bin --strip-components=1
+          rm -f "/tmp/${ARCHIVE}"
+
+      - name: Validate Blender Extension
+        run: |
+          ~/blender-bin/blender --command extension validate ./surfaceforge
+
+      - name: Run headless Blender test suite
+        run: |
+          if [ -f tests/run_tests.py ]; then
+            ~/blender-bin/blender --background --factory-startup --python tests/run_tests.py
+          else
+            echo "tests/run_tests.py not found; skipping headless tests."
+          fi
+
+      - name: Build Blender Extension package and SHA256 checksums
+        run: |
+          mkdir -p dist
+          ~/blender-bin/blender --command extension build \
+            --source-dir ./surfaceforge \
+            --output-dir ./dist
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt)
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: surfaceforge-${{ steps.meta.outputs.tag }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            RELEASE_NOTES.md
+
+      - name: Publish GitHub Release
+        if: inputs.dry_run != true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: SurfaceForge ${{ steps.meta.outputs.tag }}
+          body_path: RELEASE_NOTES.md
+          prerelease: ${{ steps.meta.outputs.is_prerelease == 'true' }}
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS.txt

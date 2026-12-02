@@ -1,0 +1,38 @@
+# macOS Finder / system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon?
+
+# Python bytecode, caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Blender backups & temporary outputs
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+
+# Build & release artifacts
+dist/
+build/
+*.egg-info/
+RELEASE_NOTES.md
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo

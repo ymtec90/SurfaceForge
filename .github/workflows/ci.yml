@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER_MAJOR_MINOR: "4.2"
+  BLENDER_VERSION: "4.2.0"
+
+jobs:
+  validate-repo:
+    name: Validate Schemas, Scripts & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate JSON schemas and texture packs
+        run: |
+          python3 -c '
+          import json, pathlib
+          files = list(pathlib.Path("schemas").glob("*.json"))
+          if pathlib.Path("packs").exists():
+              files += list(pathlib.Path("packs").rglob("*.json"))
+          for f in files:
+              json.loads(f.read_text(encoding="utf-8"))
+              print(f"Valid JSON: {f}")
+          '
+
+      - name: Syntax-check and smoke-test release script
+        run: |
+          python3 -m py_compile scripts/extract_changelog.py
+          python3 scripts/extract_changelog.py --help > /dev/null
+
+      - name: Validate blender_manifest.toml (if present)
+        run: |
+          if [ -f surfaceforge/blender_manifest.toml ]; then
+            python3 scripts/extract_changelog.py \
+              --validate-manifest-only \
+              --manifest surfaceforge/blender_manifest.toml
+          else
+            echo "surfaceforge/blender_manifest.toml not created yet; skipping manifest check."
+          fi
+
+      - name: Run Ruff lint & format check (if Python sources exist)
+        run: |
+          python3 -m pip install --quiet ruff
+          ruff check scripts
+          ruff format --check scripts
+          if [ -d surfaceforge ] || [ -d tests ]; then
+            TARGETS=""
+            [ -d surfaceforge ] && TARGETS="$TARGETS surfaceforge"
+            [ -d tests ] && TARGETS="$TARGETS tests"
+            ruff check $TARGETS
+            ruff format --check $TARGETS
+          else
+            echo "surfaceforge/ and tests/ not created yet; skipping addon lint."
+          fi
+
+  blender-extension-ci:
+    name: Blender ${{ env.BLENDER_VERSION }} Validate, Test & Build
+    runs-on: ubuntu-latest
+    needs: validate-repo
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Blender extension source exists
+        id: check_ext
+        run: |
+          if [ -f surfaceforge/blender_manifest.toml ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "surfaceforge/blender_manifest.toml not present yet; skipping Blender headless CI."
+          fi
+
+      - name: Cache Blender ${{ env.BLENDER_VERSION }}
+        if: steps.check_ext.outputs.exists == 'true'
+        id: cache_blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-bin
+          key: blender-${{ runner.os }}-${{ env.BLENDER_VERSION }}
+
+      - name: Download Blender ${{ env.BLENDER_VERSION }} headless
+        if: steps.check_ext.outputs.exists == 'true' && steps.cache_blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender-bin
+          ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          URL="https://download.blender.org/release/Blender${BLENDER_MAJOR_MINOR}/${ARCHIVE}"
+          curl -fsSL "$URL" -o "/tmp/${ARCHIVE}"
+          tar -xf "/tmp/${ARCHIVE}" -C ~/blender-bin --strip-components=1
+          rm -f "/tmp/${ARCHIVE}"
+
+      - name: Validate Blender Extension
+        if: steps.check_ext.outputs.exists == 'true'
+        run: |
+          ~/blender-bin/blender --command extension validate ./surfaceforge
+
+      - name: Run headless Blender test suite
+        if: steps.check_ext.outputs.exists == 'true'
+        run: |
+          if [ -f tests/run_tests.py ]; then
+            ~/blender-bin/blender --background --factory-startup --python tests/run_tests.py
+          else
+            echo "tests/run_tests.py not found; skipping headless tests."
+          fi
+
+      - name: Build Blender Extension test package
+        if: steps.check_ext.outputs.exists == 'true'
+        run: |
+          mkdir -p dist
+          ~/blender-bin/blender --command extension build \
+            --source-dir ./surfaceforge \
+            --output-dir ./dist
+          ls -lh dist/
+
+      - name: Upload test extension artifact
+        if: steps.check_ext.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: surfaceforge-ci-extension
+          path: dist/*.zip
+          retention-days: 14

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/surfaceforge/surfaceforge/schemas/texture-pack.schema.json",
+  "title": "SurfaceForge Community Texture Pack",
+  "description": "Manifest schema for built-in and community-contributed SurfaceForge texture packs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pack_id",
+    "name",
+    "version",
+    "author",
+    "license",
+    "blender_version_min",
+    "textures"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Schema version supported by SurfaceForge."
+    },
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$",
+      "description": "Unique lowercase slug identifier for the texture pack."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "Human-readable display name of the pack."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version (X.Y.Z)."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "license": {
+      "type": "string",
+      "enum": ["CC0-1.0", "CC-BY-4.0", "GPL-3.0-or-later"],
+      "description": "Open license SPDX identifier for all assets in this pack."
+    },
+    "blender_version_min": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "default": "4.2.0"
+    },
+    "textures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/textureEntry"
+      }
+    }
+  },
+  "$defs": {
+    "textureEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "category",
+        "type",
+        "default_projection",
+        "default_depth_mm",
+        "default_scale_mm",
+        "thumbnail"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{1,62}[a-z0-9]$",
+          "description": "Unique texture identifier within the pack."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "fabrics",
+            "wood_organic",
+            "industrial_grip",
+            "stone_concrete",
+            "geometric",
+            "fuzzy_noise",
+            "custom"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["procedural", "heightmap"]
+        },
+        "procedural_generator": {
+          "type": "string",
+          "description": "Registered SurfaceForge procedural builder ID when type == 'procedural'."
+        },
+        "heightmap_file": {
+          "type": "string",
+          "pattern": "^[^/\\\\].*\\.(png|tif|tiff|exr|tga|jpg|jpeg)$",
+          "description": "Relative path to the heightmap image when type == 'heightmap'."
+        },
+        "bit_depth": {
+          "type": "integer",
+          "enum": [8, 16, 32]
+        },
+        "default_projection": {
+          "type": "string",
+          "enum": ["triplanar", "procedural_3d", "cylindrical", "spherical", "uv"]
+        },
+        "default_depth_mm": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10.0
+        },
+        "default_scale_mm": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1000.0
+        },
+        "recommended_profiles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["FDM_STANDARD", "FDM_FINE", "RESIN_SLA", "CUSTOM"]
+          }
+        },
+        "thumbnail": {
+          "type": "string",
+          "pattern": "^[^/\\\\].*\\.(png|jpg|jpeg|webp)$",
+          "description": "Relative path to a 256x256 preview thumbnail."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "maxItems": 12
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "integer" },
+              { "type": "boolean" },
+              { "type": "string" }
+            ]
+          },
+          "description": "Optional default procedural or heightmap tuning parameters."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "heightmap" } }
+          },
+          "then": {
+            "required": ["heightmap_file"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "procedural" } }
+          },
+          "then": {
+            "required": ["procedural_generator"]
+          }
+        }
+      ]
+    }
+  }
+}
