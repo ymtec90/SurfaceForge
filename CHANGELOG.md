@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-03
+
+### Fixed
+- **N-Panel Dual-Mode Preview crash (`SURFACEFORGE_PT_main.draw`):** Fixed `AttributeError: 'UILayout' object has no attribute 'depress'` raised when rendering the *SurfaceForge Setup & Resolution* panel in the 3D Viewport N-Panel. Replaced the invalid `sub.depress = ...` assignment on a `UILayout` row with the supported `depress=(sf.preview_mode == mode_id)` keyword argument directly on `row.operator("surfaceforge.set_preview_mode", ...)`.
+- **Headless UI draw regression coverage:** Added RNA-backed `UILayout` draw validation tests in `tests/test_ui.py` exercising all SurfaceForge panels, conditional branches, `UIList` layouts, and preferences against Blender's live `UILayout.bl_rna` schema.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

@@ -101,9 +101,11 @@ class SURFACEFORGE_PT_main(_SurfaceForgePanelBase):
         box_mode.label(text="Dual-Mode Preview", icon="SHADING_RENDERED")
         row = box_mode.row(align=True)
         for mode_id, label in (("SHADER", "Shader"), ("VIEWPORT", "Viewport"), ("PRINT", "Print")):
-            sub = row.row(align=True)
-            sub.depress = sf.preview_mode == mode_id
-            op_m = sub.operator("surfaceforge.set_preview_mode", text=label)
+            op_m = row.operator(
+                "surfaceforge.set_preview_mode",
+                text=label,
+                depress=(sf.preview_mode == mode_id),
+            )
             op_m.mode = mode_id
 
         # Auto-Prep & Topology Health
